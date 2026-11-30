@@ -1,2 +1,3 @@
-package org.example.day01
+package day01
 
+fun sayHello() = "Hello"
