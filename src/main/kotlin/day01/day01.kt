@@ -4,7 +4,7 @@ fun List<String>.rankedByQuantity() = groupBy { it }.values
     .sortedByDescending(List<String>::size)
     .map{it.first().toLong()}
 
-fun List<Long>.productOfFirstThree() = take(3).fold(1,Long::times)
+fun List<Long>.productOfFirstThree() = take(3).reduce(Long::times)
 
 fun partOne(data:List<String>) = data.rankedByQuantity().productOfFirstThree()
 
