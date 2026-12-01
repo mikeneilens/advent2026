@@ -8,6 +8,6 @@ fun List<Long>.productOfFirstThree() = take(3).reduce(Long::times)
 
 fun partOne(data:List<String>) = data.rankedByQuantity().productOfFirstThree()
 
-fun List<Long>.productOfLastThree() = takeLast(3).fold(1,Long::times)
+fun List<Long>.productOfLastThree() = takeLast(3).reduce(Long::times)
 
 fun partTwo(data:List<String>) = data.rankedByQuantity().productOfLastThree()
