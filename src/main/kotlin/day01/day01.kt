@@ -1,9 +1,8 @@
 package day01
 
-fun List<String>.rankedByQuantity(map:MutableMap<String, Int> = mutableMapOf()):List<Long> {
-    map{ if (map.contains(it)) map[it] = map.getValue(it) + 1 else map[it] = 1 }
-    return map.map{Pair(it.key, it.value)}.sortedByDescending { it.second }.map{it.first.toLong()}
-}
+fun List<String>.rankedByQuantity() = groupBy { it }.values
+    .sortedByDescending(List<String>::size)
+    .map{it.first().toLong()}
 
 fun List<Long>.productOfFirstThree() = take(3).fold(1,Long::times)
 
