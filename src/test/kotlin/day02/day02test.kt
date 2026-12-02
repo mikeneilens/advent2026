@@ -7,12 +7,12 @@ class day02:WordSpec ({
     "part one" should {
         "calculate distance between colours" {
             colours.distance() shouldBe listOf(
-                Pair(Pair('r', 'r'), 6),
                 Pair(Pair('r', 'o'), 1),
                 Pair(Pair('r', 'y'), 2),
                 Pair(Pair('r', 'g'), 3),
                 Pair(Pair('r', 'b'), 4),
-                Pair(Pair('r', 'v'), 5)
+                Pair(Pair('r', 'v'), 5),
+                Pair(Pair('r', 'r'), 6)
             )
         }
         "calculate distance between all colours" {
@@ -22,6 +22,7 @@ class day02:WordSpec ({
             distances[Pair('r','b')] shouldBe 4
             distances[Pair('b','r')] shouldBe 2
             distances[Pair('y','y')] shouldBe 6
+            distances[Pair('r','r')] shouldBe 6
         }
         "calculate distance travelled" {
             val distances = distanceBetweenChars(colours)
