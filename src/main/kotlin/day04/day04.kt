@@ -1,8 +1,6 @@
 package day04
 
-fun partOne(data:List<String>):Int {
-    return data.sumOf { it.smallestRepeatingGroup().length }
-}
+fun partOne(data:List<String>):Int = data.sumOf { it.smallestRepeatingGroup().length }
 
 fun String.smallestRepeatingGroup(): String {
     indices.forEach {
@@ -12,22 +10,20 @@ fun String.smallestRepeatingGroup(): String {
     return ""
 }
 
-fun String.repeatsIn(s:String):String {
-    val chunks = s.chunked(length)
-    return allMatch(chunks)
-}
+fun String.repeatsIn(fullString:String):String = allMatch(fullString.chunked(length))
 
-fun String.allMatch(chunks:List<String>):String {
-    if (chunks.isEmpty()) return this
-    val match =  this.comparedWith(chunks.first())
-    if (match == "") return "" else return match.allMatch(chunks.drop(1))
-}
+//returns either an empty string or the string that repeats in each chunk
+fun String.allMatch(chunks:List<String>):String =
+    if (this.isEmpty()|| chunks.isEmpty()) this
+    else comparedWith(chunks.first()).allMatch(chunks.drop(1))
 
+//if abc is compared with abc, returns abc.
+//if ab? is compared with abc, returns abc.
+//if abc is compared with ab?, returns abc.
+//if abc is compared with abd, returns empty string.
 fun String.comparedWith(other:String):String {
     val match = zip(other).map{if (it.first == '?' || it.first == it.second) it.second else if(it.second == '?') it.first else "X"}
-    if (match.contains("X")) return "" else return if (match.size == length) match.joinToString("") else this
+    return if (match.contains("X")) "" else if (match.size == length) match.joinToString("") else this
 }
 
-fun partTwo(data:List<String>):Int {
-    return data.reduce(String::plus).smallestRepeatingGroup().length
-}
+fun partTwo(data:List<String>):Int = data.reduce(String::plus).smallestRepeatingGroup().length
