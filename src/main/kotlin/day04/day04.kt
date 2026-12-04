@@ -1,10 +1,10 @@
 package day04
 
-fun partOne(data:List<String>):Int = data.sumOf { it.smallestRepeatingGroup().length }
+fun partOne(data:List<String>):Int = data.sumOf {string -> string.smallestRepeatingGroup().length }
 
 fun String.smallestRepeatingGroup(): String {
-    indices.forEach {
-        val repeatingGroup = substring(0..it).repeatsIn(this)
+    indices.forEach { position ->
+        val repeatingGroup = substring(0..position).repeatsIn(this)
         if (repeatingGroup.isNotEmpty()) return repeatingGroup
     }
     return ""
