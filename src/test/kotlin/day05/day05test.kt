@@ -41,10 +41,10 @@ class day05:WordSpec ({
             bksp(2) shouldBe 0
         }
         "divisor of [/123] is 123" {
-            "[/123]".getDivisor() shouldBe 123L
+            "[/123]".getOperand("/") shouldBe 123L
         }
         "multiplier of [*123] is 123" {
-            "[*123]".getMultiplier() shouldBe 123L
+            "[*123]".getOperand("*") shouldBe 123L
         }
         "pairs of [12->34] is (12,34)"{
             "[12->34]".getPair() shouldBe Pair(12L,34L)

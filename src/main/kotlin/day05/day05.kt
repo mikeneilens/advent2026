@@ -26,7 +26,7 @@ fun <T>permutations(variants:List<T>, size:Int) =
         .map{ it.filter { it != 0}}.distinct()
         .map{ it.map{ndx -> variants[ndx - 1]} }
 
-val append = {n:Long, p:Long -> minOf("${n.toString()}$p".toLong(),9999L) }
+val append = {n:Long, p:Long -> minOf("${n}$p".toLong(),9999L) }
 val multiply = {n:Long, p:Long -> minOf(n * p,9999L) }
 val divide = {n:Long, p:Long -> n / p }
 val replace = {n:Long, p:Long, q:Long -> n.toString().replace(p.toString(), q.toString()).toLong() }
@@ -35,17 +35,15 @@ val bksp = {n:Long -> if (n < 10) 0L else n.toString().dropLast(1).toLong()}
 
 val isBksp = { s:String -> if (s.contains("bksp")) bksp else null}
 val isOct = {s:String -> if (s.contains("oct")) oct else null}
-val isMultiply =  {s:String -> if (s.contains("*")) {n:Long -> multiply(n, s.getMultiplier())  } else null }
-val isDivide =  {s:String -> if (s.contains("/")) {n:Long -> divide(n, s.getDivisor())  } else null }
+val isMultiply =  {s:String -> if (s.contains("*")) {n:Long -> multiply(n, s.getOperand("*"))  } else null }
+val isDivide =  {s:String -> if (s.contains("/")) {n:Long -> divide(n, s.getOperand("/"))  } else null }
 val isReplace = { s:String -> if (s.contains("->")) { n:Long -> replace(n, s.getPair().first, s.getPair().second) } else null}
-val isAppend:(String) -> ((Long) -> Long)? = {s:String -> {n:Long -> append(n, s.getValue()) }}
+val isAppend:(String) -> ((Long) -> Long)? = {s:String -> {n:Long -> append(n, s.getOperand("")) }}
 val operations = listOf(isBksp, isOct, isMultiply, isDivide, isReplace, isAppend)
 
 fun String.removeBraces() = drop(1).dropLast(1)
-fun String.getDivisor() = removeBraces().split("/")[1].toLong()
-fun String.getMultiplier() = removeBraces().split("*")[1].toLong()
+fun String.getOperand(delimiter:String) = removeBraces().split(delimiter)[1].toLong()
 fun String.getPair() = removeBraces().split("->").map(String::toLong).let{Pair(it.first(), it.last())}
-fun String.getValue() = removeBraces().toLong()
 
 fun findMoreNumbers(n:Long, functions:List<(Long) -> Long>, foundNumbers: MutableSet<Long> = mutableSetOf()) {
     foundNumbers.add(n)
