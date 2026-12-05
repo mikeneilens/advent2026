@@ -1,5 +1,5 @@
 package day05
 
 val sampledata = """
-    ABC
-""".trimIndent().split("\n")
+    [9] [*9] [/2] [1->9] [oct] [bksp]
+""".trimIndent().split(" ")
