@@ -9,7 +9,7 @@ repositories {
     mavenCentral()
 }
 kotlin {
-    jvmToolchain(22)
+    jvmToolchain(23)
 }
 dependencies {
     testImplementation(kotlin("test"))
