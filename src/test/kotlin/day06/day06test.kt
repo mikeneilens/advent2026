@@ -33,7 +33,7 @@ class day06:WordSpec ({
             val map = mutableMapOf<Long, MutableSet<Long>>()
             sampledata.forEach{string -> string.getRelatedIds(map)}
             val sizes = map.copySizes()
-            val corner = map.toList().first{it.second.size == 2}.first
+            val corner = map.corner()
             val previousLine = map.join(corner, 3, sizes, listOf(), listOf(corner))
             val nextId = map.getValue(corner).first()
             map.remove(corner, nextId)
@@ -45,7 +45,7 @@ class day06:WordSpec ({
             val map = mutableMapOf<Long, MutableSet<Long>>()
             sampledata.forEach{string -> string.getRelatedIds(map)}
             val sizes = map.copySizes()
-            val corner = map.toList().first{it.second.size == 2}.first
+            val corner = map.corner()
             val previousLine = map.join(corner, 3, sizes, listOf(), listOf(corner))
             val nextId = map.getValue(corner).first()
             map.remove(corner, nextId)
@@ -60,7 +60,9 @@ class day06:WordSpec ({
             val map = mutableMapOf<Long, MutableSet<Long>>()
             sampledata.forEach{string -> string.getRelatedIds(map)}
             val sizes = map.copySizes()
-            map.getLines(sizes, listOf(), listOf()) shouldBe listOf(
+            val corner = map.corner()
+            val firsstLine = map.join(corner, 3, sizes, listOf(), listOf(corner))
+            map.getLines(sizes, listOf(firsstLine)) shouldBe listOf(
                 listOf(7L, 8L, 3L), listOf(5L, 6L, 1L), listOf(2L, 9L, 4L)
             )
         }
