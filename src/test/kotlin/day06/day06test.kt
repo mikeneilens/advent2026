@@ -20,18 +20,55 @@ class day06:WordSpec ({
                 Pair(3L, setOf(1L, 8L))
             )
         }
-        "find other corners reachable from corner 7L in the sample data" {
+        "find first row" {
             val map = mutableMapOf<Long, MutableSet<Long>>()
             sampledata.forEach{string -> string.getRelatedIds(map)}
-            otherCorners(7L,map.toMutableMap(), map.keys.sideLength, visited = listOf(7L) ) shouldBe listOf(
-                listOf(7L, 8L, 3L), listOf(7L, 5L, 2L)
+            val sizes = map.copySizes()
+            val corner = map.toList().first{it.second.size == 2}.first
+            map.join(corner, 3, sizes, listOf(), listOf(corner)) shouldBe listOf(
+                7L, 8L, 3L
             )
-            val map2 = mutableMapOf<Long, MutableSet<Long>>()
-            puzzleinput.forEach{string -> string.getRelatedIds(map2)}
-            val cornerId = map2.toList().first{it.second.size == 2}.first
-            otherCorners(cornerId,map2.toMutableMap(), map2.keys.sideLength, visited = listOf(cornerId) ) shouldBe listOf(
-
+        }
+        "find 2nd row" {
+            val map = mutableMapOf<Long, MutableSet<Long>>()
+            sampledata.forEach{string -> string.getRelatedIds(map)}
+            val sizes = map.copySizes()
+            val corner = map.toList().first{it.second.size == 2}.first
+            val previousLine = map.join(corner, 3, sizes, listOf(), listOf(corner))
+            val nextId = map.getValue(corner).first()
+            map.remove(corner, nextId)
+            map.join(nextId, sizes.getValue(nextId) + 1, sizes, previousLine, listOf(nextId)) shouldBe listOf(
+                5L, 6L, 1
             )
+        }
+        "find last row" {
+            val map = mutableMapOf<Long, MutableSet<Long>>()
+            sampledata.forEach{string -> string.getRelatedIds(map)}
+            val sizes = map.copySizes()
+            val corner = map.toList().first{it.second.size == 2}.first
+            val previousLine = map.join(corner, 3, sizes, listOf(), listOf(corner))
+            val nextId = map.getValue(corner).first()
+            map.remove(corner, nextId)
+            val middleLine = map.join(nextId, sizes.getValue(nextId) + 1, sizes, previousLine, listOf(nextId))
+            val lastId = map.getValue(nextId).first()
+            map.remove(nextId, lastId)
+            map.join(lastId, sizes.getValue(lastId) + 1, sizes, middleLine, listOf(lastId)) shouldBe listOf(
+                2L, 9L, 4L
+            )
+        }
+        "get all lines" {
+            val map = mutableMapOf<Long, MutableSet<Long>>()
+            sampledata.forEach{string -> string.getRelatedIds(map)}
+            val sizes = map.copySizes()
+            map.getLines(sizes, listOf(), listOf()) shouldBe listOf(
+                listOf(7L, 8L, 3L), listOf(5L, 6L, 1L), listOf(2L, 9L, 4L)
+            )
+        }
+        "part one with sample data is 6" {
+            partOne(sampledata) shouldBe 6
+        }
+        "part one with puzzle input is 1315" {
+            partOne(puzzleinput) shouldBe 1315
         }
     }
     "part two" should {
