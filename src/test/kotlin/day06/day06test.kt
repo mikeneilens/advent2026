@@ -35,8 +35,7 @@ class day06:WordSpec ({
             val sizes = map.copySizes()
             val corner = map.corner()
             val previousLine = map.join(corner, 3, sizes, listOf(), listOf(corner))
-            val nextId = map.getValue(corner).first()
-            map.remove(corner, nextId)
+            val nextId = map.getValue(corner).first{it !in previousLine}
             map.join(nextId, sizes.getValue(nextId) + 1, sizes, previousLine, listOf(nextId)) shouldBe listOf(
                 5L, 6L, 1
             )
@@ -47,11 +46,9 @@ class day06:WordSpec ({
             val sizes = map.copySizes()
             val corner = map.corner()
             val previousLine = map.join(corner, 3, sizes, listOf(), listOf(corner))
-            val nextId = map.getValue(corner).first()
-            map.remove(corner, nextId)
+            val nextId = map.getValue(corner).first{it !in previousLine}
             val middleLine = map.join(nextId, sizes.getValue(nextId) + 1, sizes, previousLine, listOf(nextId))
-            val lastId = map.getValue(nextId).first()
-            map.remove(nextId, lastId)
+            val lastId = map.getValue(nextId).first{it !in middleLine + previousLine}
             map.join(lastId, sizes.getValue(lastId) + 1, sizes, middleLine, listOf(lastId)) shouldBe listOf(
                 2L, 9L, 4L
             )
@@ -74,8 +71,8 @@ class day06:WordSpec ({
         }
     }
     "part two" should {
-        "say hello" {
-            sayHello() shouldBe "Hello"
+        "part one with puzzle input is 33,51" {
+            partTwo(puzzleinput) shouldBe "33,51"
         }
     }
 })
