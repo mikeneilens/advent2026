@@ -7,25 +7,28 @@ fun List<String>.find(symbol:String):String {
 
     val lines = filter{it.startsWith(symbol)}
 
-    lines.forEach { line ->
+    val result =  lines.mapNotNull { line ->
         if (line.contains("is at")) line.split(" ")[3].let{
-        p1 -> findAt(p1).let{v -> if (v!="") return v}
-        }
+        p1 -> findAt(p1).let{v -> if (v!="") v else null}
+        } else
         if (line.contains("from ")) {
             val (p1, p2) = Pair(line.split(" ")[2], line.split(" ")[4])
-            p1.let{ findFrom(p1, p2).let{v -> if (v!="") return v}  }
-        }
+            p1.let{ findFrom(p1, p2).let{v -> if (v!="") v else null}  }
+        } else
         if (line.contains("between ")) {
             val (p1, p2) = Pair(line.split(" ")[3], line.split(" ")[5])
-            p1.let{ findBetween(p1, p2).let{v -> if (v!="") return v} }
-        }
+            p1.let{ findBetween(p1, p2).let{v -> if (v!="") v else null} }
+        } else
         if (line.contains("twiceminus ")) {
             val (p1, p2) = Pair(line.split(" ")[3], line.split(" ")[4])
-            p1.let{ findTwiceMinus(p1, p2).let{v -> if (v!="") return v} }
-        }
-    }
-    println(filter{it.startsWith(symbol)})
-    return ""
+            p1.let{ findTwiceMinus(p1, p2).let{v -> if (v!="") v else null} }
+        } else null
+    }.maxOrNull()
+
+    if (result == null){
+        println(filter{it.startsWith(symbol)})
+        return ""
+    } else return result
 }
 
 fun List<String>.findAt(p1: String): String = (if (p1.isAPosition()) p1 else find(p1))
