@@ -5,38 +5,35 @@ import io.kotest.matchers.shouldBe
 
 class day07:WordSpec ({
     "part one" should {
-        "resolve D is between E and B gives not resolved" {
-            "D is between E and B".between() shouldBe Resolved.Not
+        "for sample data A resolves to 10606,13707" {
+            sampledata.find("A") shouldBe "10606,13707"
         }
-        "resolve D is between E and 12,34 gives not resolved" {
-            "D is between E and 12,34".between() shouldBe Resolved.Not
+        "for sample data B resolves to 10623,13546" {
+            sampledata.find("B") shouldBe "10623,13546"
         }
-        "resolve D is between 45,67 and 12,34 gives Done(D,28,50)" {
-            "D is between 45,67 and 12,34".between() shouldBe Resolved.Done("D","28,50")
+        "for sample data D resolves to 10501,13717" {
+            sampledata.find("D") shouldBe "10501,13717"
         }
-        "resolve A is at 10606,13707 gives Done(A, 10606, 13707)" {
-            "A is at 10606,13707".isAt() shouldBe Resolved.Done("A","10606,13707")
+        "for sample data SHOVEL resolves to 10185,13797" {
+            sampledata.find("SHOVEL") shouldBe "10185,13797"
         }
-        "resolve A is at B gives Not(A is at B)" {
-            "A is at B".isAt() shouldBe Resolved.Not
-        }
-        "resolve B is +17,-161 from A gives Not(B is +17,-161 from AB)" {
-            "B is +17,-161 from A".isFrom() shouldBe Resolved.Not
-        }
-        "resolve B is +17,-161 from 1,2 gives Done(B, 18,-159)" {
-            "B is +17,-161 from 1,2".isFrom() shouldBe Resolved.Done("B", "18,-159")
-        }
-        "resolve sample data" {
-            sampledata.map(String::addHash).resolve("#SHOVEL#") shouldBe listOf("10185,13797")
-        }
-        "resolve puzzle input" {
-            puzzleinput.map(String::addHash).resolve("#SHOVEL#") shouldBe listOf("15589,12211")
+        "for puzzle input SHOVEL resolves to 15589,12211" {
+            puzzleinput.map(String::addHash).find("#SHOVEL#") shouldBe "15589,12211"
         }
     }
     "part two" should {
-        "say hello" {
-            puzzleinput.map(String::addHash).resolve("#X#") shouldBe listOf("10185,13797")
+        "convert between to two other versions" {
+            "A is B from C".toMinus() shouldBe listOf("A is B from C","B is A minus C", "C is A minus B")
+        }
+        "convert between to two other versions" {
+            "A is between B and C".toTwiceMinus() shouldBe listOf(
+                "A is between B and C","B is twiceminus A C", "C is twiceminus A B")
+        }
 
+        "resolve puzzle input" {
+            puzzleinput.map(String::addHash)
+                .addExtraFunctions()
+                .find("#X#") shouldBe listOf("15589,12211")
         }
     }
 })
