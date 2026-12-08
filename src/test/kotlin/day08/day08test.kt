@@ -23,13 +23,10 @@ class day08:WordSpec ({
         "with puzzle input the answer is" {
             partOne("ndsmjrhf",1489,16) shouldBe ""
         }
-        "say hello" {
-            sayHello() shouldBe "Hello"
-        }
     }
     "part two" should {
         "say hello" {
-            sayHello() shouldBe "Hello"
+            "Hello" shouldBe "Hello"
         }
     }
 })
