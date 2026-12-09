@@ -2,16 +2,56 @@ package day09
 
 import io.kotest.core.spec.style.WordSpec
 import io.kotest.matchers.shouldBe
+import util.Point2D
 
 class day09:WordSpec ({
     "part one" should {
-        "say hello" {
-            sayHello() shouldBe "Hello"
+        "with sample data get candidates for (0,0) , (2,0)" {
+            val grid = sampledata.toMap().addBoundary()
+            grid.findNewChar(Point2D(0,0)) shouldBe 'F'
+            grid.findNewChar(Point2D(2,0)) shouldBe '7'
+            grid.findNewChar(Point2D(5,0)) shouldBe '7'
+            grid.findNewChar(Point2D(5,5)) shouldBe 'J'
+            grid.findNewChar(Point2D(0,5)) shouldBe 'L'
+
+        }
+        "update map once" {
+            val grid = sampledata.toMap().addBoundary()
+            grid.updateMap().toList() shouldBe listOf(
+                "########",
+                "#F.7#F7#",
+                "#L.....#",
+                "#F..JF.#",
+                "#L..7..#",
+                "#F.....#",
+                "#L.J#LJ#",
+                "########"
+            )
+        }
+        "update map until done" {
+            val grid = sampledata.toMap().addBoundary()
+            grid.updateUntilDone().toList() shouldBe listOf(
+                "########",
+                "#F-7#F7#",
+                "#L.....#",
+                "#F..JF.#",
+                "#L..7..#",
+                "#F.....#",
+                "#L-J#LJ#",
+                "########"
+            )
+        }
+        "sampledata2 print times is" {
+            partOne(sampledata2) shouldBe 1853455
+        }
+        "puzzleinput print times is" {
+            partOne(puzzleinput) shouldBe 7906983895L
         }
     }
     "part two" should {
         "say hello" {
-            sayHello() shouldBe "Hello"
         }
     }
 })
+
+fun Map<Point2D, Char>.toList() = ((keys.minOf{it.y})..(keys.maxOf{it.y})).map{y-> ((keys.minOf{it.x})..(keys.maxOf{it.x})).map{x -> this[Point2D(x,y)]}.joinToString("") }
