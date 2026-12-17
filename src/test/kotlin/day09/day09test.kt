@@ -8,11 +8,11 @@ class day09:WordSpec ({
     "part one" should {
         "with sample data get candidates for (0,0) , (2,0)" {
             val grid = sampledata.toMap().addBoundary()
-            grid.findNewChar(Point2D(0,0)) shouldBe 'F'
-            grid.findNewChar(Point2D(2,0)) shouldBe '7'
-            grid.findNewChar(Point2D(5,0)) shouldBe '7'
-            grid.findNewChar(Point2D(5,5)) shouldBe 'J'
-            grid.findNewChar(Point2D(0,5)) shouldBe 'L'
+            grid.findNewChars(Point2D(0,0)) shouldBe listOf('F')
+            grid.findNewChars(Point2D(2,0)) shouldBe listOf('7')
+            grid.findNewChars(Point2D(5,0)) shouldBe listOf('7')
+            grid.findNewChars(Point2D(5,5)) shouldBe listOf('J')
+            grid.findNewChars(Point2D(0,5)) shouldBe listOf('L')
 
         }
         "update map once" {
@@ -41,16 +41,24 @@ class day09:WordSpec ({
                 "########"
             )
         }
-        "sampledata2 print times is" {
+        "sampledata2 print times is 1853455" {
             partOne(sampledata2) shouldBe 1853455
         }
-        "puzzleinput print times is" {
+        "puzzleinput print times is 7906983895L" {
             partOne(puzzleinput) shouldBe 7906983895L
         }
     }
     "part two" should {
-        "say hello" {
+        "sampledata print times is" {
+            partTwo(sampledata) shouldBe 662985
         }
+        "sampledata2 print times is" {
+            partTwo(sampledata2) shouldBe 2663193L
+        }
+        "puzzleinput print times is" {
+            partTwo(puzzleinput) shouldBe 2663193L
+        }
+
     }
 })
 
